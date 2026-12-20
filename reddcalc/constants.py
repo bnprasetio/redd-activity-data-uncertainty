@@ -1,12 +1,12 @@
 """Constants and default parameters. Every default here is an assumption that a real project
 replaces with its own, documented value."""
 
-from scipy import stats
+from statistics import NormalDist
 
 # t-values used by VMD0055 (v1.1). With the large samples typical of area estimation, the
 # normal quantiles are used.
-T_90_TWO_SIDED = float(stats.norm.ppf(0.95))        # 1.6449: two-sided 90% interval
-T_66_67_ONE_SIDED = float(stats.norm.ppf(2.0 / 3))  # 0.4307: one-sided 66.67% bound
+T_90_TWO_SIDED = NormalDist().inv_cdf(0.95)        # 1.6449: two-sided 90% interval
+T_66_67_ONE_SIDED = NormalDist().inv_cdf(2.0 / 3)  # 0.4307: one-sided 66.67% bound
 
 # An estimate whose 90% CI half-width is within 10% of the estimate is used unmodified.
 UNCERTAINTY_THRESHOLD_PCT = 10.0
