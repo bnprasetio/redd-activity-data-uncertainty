@@ -1,0 +1,40 @@
+{
+  "true_area_ha": 26630.0,
+  "map_area_ha": 30000.0,
+  "map_bias_pct": 12.654900488171235,
+  "required_n_neyman": 1857,
+  "required_n_proportional": 4451,
+  "required_n_neyman_no_buffer": 2447,
+  "scenario": {
+    "strata_ha": {
+      "loss": 30000.0,
+      "buffer": 40000.0,
+      "forest": 500000.0,
+      "nonforest": 430000.0
+    },
+    "true_p": {
+      "loss": 0.7,
+      "buffer": 0.08,
+      "forest": 0.004,
+      "nonforest": 0.001
+    },
+    "notes": "Map loss stratum is 70% real deforestation (the rest is plantation harvest, degradation or map error); deforestation the map missed sits mostly next to mapped loss (buffer) and thinly across stable forest."
+  },
+  "reps": 10000,
+  "seed": 42,
+  "figure1": {
+    "n_total": 1500,
+    "n_h": {
+      "loss": 296,
+      "buffer": 233,
+      "forest": 679,
+      "nonforest": 292
+    },
+    "mean_estimate": 26632.849731560418,
+    "relative_bias_pct": 0.010701207511896918,
+    "ci90_coverage": 0.8737,
+    "median_u_pct": 10.622982392702497,
+    "share_within_10pct": 0.3606,
+    "mean_inflation_pct": 1.9918662840484804
+  }
+}
