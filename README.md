@@ -112,7 +112,52 @@ are in random order, any first block of rows is a random subsample of every stra
 the estimate uses the TMF stand-in labels, which **only demonstrates the calculation**: a
 second map is not reference data, and agreement between two maps says nothing about accuracy.
 
-Results of a first run go in [`examples/`](examples/) and in this section.
+### Results: Gunung Mas, 2020-2025 (run of 20 December 2026)
+
+All outputs are in [`examples/gunung_mas_2020_2025/`](examples/gunung_mas_2020_2025/),
+including the district's own [calculation workbook](examples/gunung_mas_2020_2025/calculation_workbook.xlsx)
+(its Check sheet passes on recalculation). No point has been visually interpreted yet, so the
+area estimate below uses the **TMF stand-in labels and only demonstrates the calculation**.
+
+![Sampling strata, Gunung Mas](docs/figures/gunung_mas/strata.png)
+
+| Quantity | Value |
+|---|---|
+| District land area (Hansen mapped land) | 1,008,154 ha |
+| Hansen loss inside forest, 2020-2025 (the loss stratum) | 46,280 ha, 4,606 to 10,761 ha a year |
+| Sample | 2,000 points: 481 loss, 402 buffer, 951 forest, 166 non-forest |
+| U% the plan expected, from the planning guesses | 8.0% |
+| Deforested area with TMF stand-in labels | 15,769 ha (90% CI 11,377 to 20,161) |
+| U% and inflation factor | 27.9%, IF 0.073 |
+| Forest biomass, GEDI L4B (2,742 cells at least 80% forest) | 240 Mg/ha, SE 31 |
+| Biomass after deforestation (246 cells at least 80% deforested land) | 35 Mg/ha, SE 8 |
+| Stock change, above + belowground | 484 t CO2e/ha, U% 25.7%, DF 0.067 |
+| Same by Monte Carlo, with R and CF uncertain | 484 t CO2e/ha, U% 26.5% |
+| Emissions, central, stand-in labels | 7.6 Mt CO2e over six years, 1.27 Mt a year |
+
+![Annual loss](docs/figures/gunung_mas/annual_loss.png)
+![Estimate against the map count](docs/figures/gunung_mas/estimate_vs_map.png)
+![GEDI biomass by class](docs/figures/gunung_mas/gedi_agb.png)
+
+What the run shows:
+
+- **Two respected maps disagree on what counts as deforestation.** Of the 481 points in the
+  Hansen loss stratum, TMF calls 22% deforestation, 27% degradation, 40% still forest and 10%
+  not forest in 2019. Hansen records any loss of tree cover (logging, fire, plantation
+  harvest); TMF separates degradation from deforestation. Neither is reference data, which is
+  why the method rests on visual interpretation, and why the 46,280 ha map count cannot be
+  used as activity data.
+- **The planning guesses decide the precision.** The plan assumed 0.1% omission in the
+  non-forest stratum and gave it 166 points. The stand-in labels put 3 of those 166 points in
+  deforestation (1.8%), and that one stratum then carries 81% of the variance, which is why U%
+  came out at 27.9% rather than the 8.0% planned. If interpreted labels showed rates like
+  these, a Neyman design would need about 6,500 points, not the 1,283 the planning guesses called for. Two fixes follow:
+  interpret a pilot sample first and re-plan, and give areas where the maps disagree (for
+  example Hansen non-forest that TMF calls moist forest) a stratum of their own.
+- **Biomass model error, not sampling, sets the carbon uncertainty.** Across 2,742 forest
+  cells, spread between cells adds an SE of only 2.3 Mg/ha; the cells' shared model error adds
+  31. Treating that error as fully correlated is conservative, and it alone pushes U% past 10%.
+  A plot inventory under VMD0001 is what would bring it down.
 
 ## Repository layout
 
@@ -125,6 +170,7 @@ Results of a first run go in [`examples/`](examples/) and in this section.
 | `reddcalc/simulate.py`, `scripts/run_simulation.py` | Monte Carlo study and figures |
 | `reddcalc/workbook.py`, `scripts/make_workbook.py` | Excel workbook with formulas and checks |
 | `reddcalc/ee_district.py`, `run_district.py`, `reddcalc/district.py` | District case study |
+| `examples/` | Illustrative workbook and the Gunung Mas run outputs |
 | `tests/` | 25 tests, run on every push |
 | [`METHODS.md`](METHODS.md) | Equations, assumptions and limitations |
 

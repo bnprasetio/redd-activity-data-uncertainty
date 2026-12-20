@@ -1,0 +1,103 @@
+{
+  "district": "Gunung Mas, Central Kalimantan",
+  "period": [
+    2020,
+    2025
+  ],
+  "strata_ha": {
+    "loss": 46279.794381284126,
+    "buffer": 65305.806032323606,
+    "forest": 664646.0974525949,
+    "nonforest": 231922.67767720687
+  },
+  "map_loss_ha": 46279.794381284126,
+  "sample_n": {
+    "forest": 951,
+    "loss": 481,
+    "buffer": 402,
+    "nonforest": 166
+  },
+  "predicted_u_pct": 8.016421313362153,
+  "standin_users_accuracy_loss": {
+    "stratum": "loss",
+    "reference_class": "deforestation",
+    "users_accuracy": 0.22453222453222454,
+    "users_accuracy_se": 0.019045860479753603,
+    "producers_accuracy": 0.658973492482393,
+    "n": 481
+  },
+  "estimates": {
+    "standin_tmf": {
+      "reference_class": "deforestation",
+      "proportion": 0.015641381732484583,
+      "proportion_se": 0.0026484321170814544,
+      "area_ha": 15768.927433149087,
+      "area_se_ha": 2670.0284271653636,
+      "ci90_low_ha": 11377.121490662605,
+      "ci90_high_ha": 20160.73337563557,
+      "uncertainty_pct": 27.85101244904029,
+      "inflation_factor": 0.07293166503242425,
+      "inflated_area_ha": 16918.981566624123,
+      "map_area_ha": 46279.794381284126
+    }
+  },
+  "gedi_classes": [
+    {
+      "class": "forest (TMF undisturbed + degraded)",
+      "mean_agb": 240.16463099597232,
+      "se": 30.949814568962413,
+      "sampling_se": 2.305496842302688,
+      "model_se": 30.863825203031627,
+      "n_cells": 2742,
+      "median_cell_pe_pct": 10.218819745893718
+    },
+    {
+      "class": "undisturbed forest",
+      "mean_agb": 308.1423087312411,
+      "se": 34.35101263401437,
+      "sampling_se": 2.9774947006827173,
+      "model_se": 34.221726933187064,
+      "n_cells": 1413,
+      "median_cell_pe_pct": 8.539852468974999
+    },
+    {
+      "class": "degraded forest",
+      "mean_agb": 107.59687479337056,
+      "se": 16.607247024703383,
+      "sampling_se": 9.317266160189039,
+      "model_se": 13.747334470351538,
+      "n_cells": 24,
+      "median_cell_pe_pct": 10.830982934806967
+    },
+    {
+      "class": "deforested land (post-deforestation)",
+      "mean_agb": 35.011242500650205,
+      "se": 8.225547312409603,
+      "sampling_se": 1.5052115658410374,
+      "model_se": 8.086653617581701,
+      "n_cells": 246,
+      "median_cell_pe_pct": 17.202385087467377
+    }
+  ],
+  "stock_change": {
+    "c_forest": 567.0206882937907,
+    "c_post": 82.66037650261845,
+    "delta": 484.3603117911723,
+    "delta_se": 75.60811535006522,
+    "uncertainty_pct": 25.6759853631729,
+    "discount_factor": 0.0672360607109233,
+    "delta_discounted": 451.79383246161933
+  },
+  "stock_change_mc": {
+    "mean": 483.9328896415202,
+    "se": 78.05511686735059,
+    "p05": 357.29274015222774,
+    "p95": 613.8810430651827,
+    "uncertainty_pct": 26.510732004909418
+  },
+  "emissions": {
+    "based_on": "standin_tmf",
+    "period_tco2e": 7637842.608132462,
+    "per_year_tco2e": 1272973.768022077
+  }
+}
